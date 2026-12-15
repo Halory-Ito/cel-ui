@@ -117,6 +117,76 @@ const components = [
     preview: `<cel-popover><cel-button slot="trigger">Toggle popover</cel-button><strong>Arc popover</strong><br>Gentle swing-in from trigger.</cel-popover>`,
     code: `import "@cel-ui/core/popover"\n\n<cel-popover>\n  <cel-button slot="trigger">Open</cel-button>\n  Popover content\n</cel-popover>`,
   },
+  {
+    name: "Radio",
+    tag: "radio",
+    principle: "Anticipation",
+    preview: `<cel-radio-group aria-label="Speed" name="speed" value="slow"><cel-radio value="slow">Slow</cel-radio><cel-radio value="fast">Fast</cel-radio></cel-radio-group>`,
+    code: `import "@cel-ui/core/radio"\n\n<cel-radio-group aria-label="Speed" name="speed" value="slow"><cel-radio value="slow">Slow</cel-radio><cel-radio value="fast">Fast</cel-radio></cel-radio-group>`,
+  },
+  {
+    name: "Slider",
+    tag: "slider",
+    principle: "Squash & Stretch",
+    preview: `<cel-slider aria-label="Volume" name="volume" value="65"></cel-slider>`,
+    code: `import "@cel-ui/core/slider"\n\n<cel-slider aria-label="Volume" name="volume" value="65"></cel-slider>`,
+  },
+  {
+    name: "SegmentedControl",
+    tag: "segmented-control",
+    principle: "Timing",
+    preview: `<cel-segmented-control aria-label="View" value="day"><button type="button" value="day">Day</button><button type="button" value="week">Week</button></cel-segmented-control>`,
+    code: `import "@cel-ui/core/segmented-control"\n\n<cel-segmented-control aria-label="View" value="day"><button type="button" value="day">Day</button><button type="button" value="week">Week</button></cel-segmented-control>`,
+  },
+  {
+    name: "Progress",
+    tag: "progress",
+    principle: "Slow In & Slow Out",
+    preview: `<cel-progress aria-label="Upload" value="68"></cel-progress>`,
+    code: `import "@cel-ui/core/progress"\n\n<cel-progress aria-label="Upload" value="68"></cel-progress>`,
+  },
+  {
+    name: "Spinner",
+    tag: "spinner",
+    principle: "Timing",
+    preview: `<cel-spinner aria-label="Loading"></cel-spinner>`,
+    code: `import "@cel-ui/core/spinner"\n\n<cel-spinner aria-label="Loading"></cel-spinner>`,
+  },
+  {
+    name: "Skeleton",
+    tag: "skeleton",
+    principle: "Staging",
+    preview: `<cel-skeleton></cel-skeleton>`,
+    code: `import "@cel-ui/core/skeleton"\n\n<cel-skeleton></cel-skeleton>`,
+  },
+  {
+    name: "DropdownMenu",
+    tag: "dropdown-menu",
+    principle: "Staging",
+    preview: `<cel-dropdown-menu><cel-button slot="trigger">Actions ▾</cel-button><button type="button">Edit</button><button type="button">Duplicate</button></cel-dropdown-menu>`,
+    code: `import "@cel-ui/core/button"\nimport "@cel-ui/core/dropdown-menu"\n\n<cel-dropdown-menu><cel-button slot="trigger">Actions ▾</cel-button><button type="button">Edit</button><button type="button">Duplicate</button></cel-dropdown-menu>`,
+  },
+  {
+    name: "Drawer",
+    tag: "drawer",
+    principle: "Follow Through",
+    preview: `<cel-drawer aria-label="Settings"><cel-button slot="trigger">Settings</cel-button><span slot="header">Settings</span><cel-switch>Sound</cel-switch></cel-drawer>`,
+    code: `import "@cel-ui/core/drawer"\n\n<cel-drawer aria-label="Settings"><cel-button slot="trigger">Settings</cel-button><span slot="header">Settings</span><cel-switch>Sound</cel-switch></cel-drawer>`,
+  },
+  {
+    name: "Avatar",
+    tag: "avatar",
+    principle: "Appeal",
+    preview: `<cel-avatar>CE</cel-avatar>`,
+    code: `import "@cel-ui/core/avatar"\n\n<cel-avatar>CE</cel-avatar>`,
+  },
+  {
+    name: "Textarea",
+    tag: "textarea",
+    principle: "Slow In & Slow Out",
+    preview: `<cel-textarea name="notes" aria-label="Notes" rows="3" placeholder="Write a note…"></cel-textarea>`,
+    code: `import "@cel-ui/core/textarea"\n\n<cel-textarea name="notes" aria-label="Notes" rows="3" placeholder="Write a note…"></cel-textarea>`,
+  },
 ]
 
 const faqs = [
@@ -173,7 +243,7 @@ app.innerHTML = `
   <section class="hero">
     <div class="hero-badges">
       <cel-badge>Zero Dependencies</cel-badge>
-      <cel-badge variant="mint">14 Components</cel-badge>
+      <cel-badge variant="mint">${components.length} Components</cel-badge>
       <cel-badge variant="lavender">~9 KB Gzip All-in</cel-badge>
       <cel-badge variant="neutral">Built with cel-ui</cel-badge>
     </div>
@@ -354,7 +424,10 @@ motionSelect.addEventListener("change", () => {
   const mode = motionSelect.value
   app
     .querySelectorAll(
-      "cel-button, cel-switch, cel-checkbox, cel-select, cel-card, cel-badge, cel-input, cel-accordion, cel-tabs, cel-tooltip, cel-dialog",
+      components
+        .map(({ tag }) => "cel-" + tag)
+        .concat("cel-radio-group")
+        .join(","),
     )
     .forEach((el) => el.setAttribute("motion", mode))
 })

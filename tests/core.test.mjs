@@ -121,6 +121,7 @@ test("browser lifecycle and feedback", async (t) => {
     return route.fulfill({ path: "packages/cel-ui/dist" + file, contentType: "text/javascript" })
   })
   await page.goto("https://cel.test/")
+  page.setDefaultTimeout(5000)
   await t.test("registration, keyboard, form state and disabled controls", async () => {
     await page.evaluate(async () => {
       await import("/index.js")
@@ -153,6 +154,55 @@ test("browser lifecycle and feedback", async (t) => {
     })
     assert.deepEqual(await formState(), [false, {}])
     await page.evaluate(() => document.body.replaceChildren())
+  })
+  await t.test("choice and field controls submit, validate and reset", async () => {
+    await page.evaluate(() => {
+      document.body.innerHTML = `<form>
+        <cel-radio-group name="speed" value="a"><cel-radio value="a">A</cel-radio><cel-radio disabled value="b">B</cel-radio><cel-radio value="c">C</cel-radio></cel-radio-group>
+        <cel-segmented-control name="view" value="day"><button value="day">Day</button><button value="week">Week</button></cel-segmented-control>
+        <cel-slider name="volume" value="30"></cel-slider>
+        <cel-textarea required name="notes"></cel-textarea>
+      </form>`
+    })
+    const state = () =>
+      page.evaluate(() => [
+        document.forms[0].checkValidity(),
+        Object.fromEntries(new FormData(document.forms[0])),
+      ])
+    const initial = [false, { speed: "a", view: "day", volume: "30", notes: "" }]
+    assert.deepEqual(await state(), initial)
+    await page.getByRole("radio", { name: "A", exact: true }).press("ArrowRight")
+    await page.getByRole("radio", { name: "Week" }).click()
+    await page.getByRole("slider").press("ArrowRight")
+    await page.getByRole("textbox").fill("hello")
+    assert.deepEqual(await state(), [
+      true,
+      { speed: "c", view: "week", volume: "31", notes: "hello" },
+    ])
+    await page.evaluate(() => document.forms[0].reset())
+    assert.deepEqual(await state(), initial)
+  })
+  await t.test("menu keyboard navigation and modal dismissal", async () => {
+    await page.evaluate(() => {
+      document.body.innerHTML = `<cel-dropdown-menu><cel-button slot="trigger">Actions</cel-button><button>Edit</button><button>Copy</button></cel-dropdown-menu>
+      <cel-drawer aria-label="Settings"><button slot="trigger">Open</button>Content</cel-drawer>`
+    })
+    const trigger = page.getByRole("button", { name: "Actions" })
+    await trigger.click()
+    assert.equal(await page.getByRole("menu").isVisible(), true)
+    await trigger.click()
+    assert.equal(await page.getByRole("menu").isVisible(), false)
+    await trigger.press("ArrowDown")
+    await page.keyboard.press("ArrowDown")
+    assert.equal(await page.evaluate(() => document.activeElement.textContent), "Copy")
+    await page.keyboard.press("Escape")
+    assert.equal(await trigger.evaluate((el) => el.matches(":focus")), true)
+    await page.getByRole("button", { name: "Open" }).click()
+    const panel = page.getByRole("dialog", { name: "Settings" })
+    await panel.waitFor()
+    await page.keyboard.press("Escape")
+    await panel.waitFor({ state: "hidden" })
+    assert.equal(await page.evaluate(() => document.activeElement.textContent), "Open")
   })
   await t.test("select validates, submits, resets and tracks options", async () => {
     await page.evaluate(async () => {

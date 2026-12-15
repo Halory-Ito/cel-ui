@@ -70,6 +70,16 @@ const names = [
   "dialog",
   "toast",
   "fab",
+  "radio",
+  "slider",
+  "segmented-control",
+  "progress",
+  "spinner",
+  "skeleton",
+  "dropdown-menu",
+  "drawer",
+  "avatar",
+  "textarea",
   "popover",
 ]
 const cases = [

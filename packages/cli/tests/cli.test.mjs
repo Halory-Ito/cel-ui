@@ -42,23 +42,36 @@ test("packed CLI installs standalone sources", async (t) => {
   await cli("init", "--dir", "ui")
   await assert.rejects(cli("init"), /already exists/)
   const entries = (await cli("list")).trim().split(/\s+/)
-  assert.deepEqual(entries.sort(), [
-    "accordion",
-    "badge",
-    "button",
-    "card",
-    "checkbox",
-    "dialog",
-    "fab",
-    "input",
-    "motion",
-    "popover",
-    "select",
-    "switch",
-    "tabs",
-    "toast",
-    "tooltip",
-  ])
+  assert.deepEqual(
+    entries.sort(),
+    [
+      "accordion",
+      "badge",
+      "button",
+      "card",
+      "checkbox",
+      "dialog",
+      "fab",
+      "input",
+      "motion",
+      "popover",
+      "select",
+      "switch",
+      "tabs",
+      "toast",
+      "tooltip",
+      "radio",
+      "slider",
+      "segmented-control",
+      "progress",
+      "spinner",
+      "skeleton",
+      "dropdown-menu",
+      "drawer",
+      "avatar",
+      "textarea",
+    ].sort(),
+  )
   await cli("add", "button", "--dry-run")
   assert.equal(existsSync(dir), false)
   await cli("add", "button")

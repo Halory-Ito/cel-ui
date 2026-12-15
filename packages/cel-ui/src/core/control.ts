@@ -4,7 +4,7 @@ import { stop } from "../motion/animate"
 
 export abstract class CelControl extends CelElement {
   static formAssociated = true
-  static observedAttributes = ["disabled", "aria-label", "motion"]
+  static observedAttributes = ["disabled", "aria-label", "aria-haspopup", "aria-expanded", "motion"]
   protected readonly internals = this.attachInternals()
   protected readonly control = document.createElement("button")
   protected readonly face = document.createElement("span")
@@ -54,6 +54,8 @@ export abstract class CelControl extends CelElement {
   }
   attributeChangedCallback(name: string) {
     if (name === "aria-label") this.control.ariaLabel = this.ariaLabel
+    if (name === "aria-haspopup") this.control.ariaHasPopup = this.ariaHasPopup
+    if (name === "aria-expanded") this.control.ariaExpanded = this.ariaExpanded
     if (name === "motion" && !this.intensity) {
       stop(this.face)
       this.face.querySelectorAll("*").forEach(stop)

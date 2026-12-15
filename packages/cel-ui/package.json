@@ -49,7 +49,27 @@
     "./dist/button.js",
     "./dist/switch.js",
     "./dist/checkbox.js",
-    "./dist/register.js"
+    "./dist/register.js",
+    "./src/radio.ts",
+    "./dist/radio.js",
+    "./src/slider.ts",
+    "./dist/slider.js",
+    "./src/segmented-control.ts",
+    "./dist/segmented-control.js",
+    "./src/progress.ts",
+    "./dist/progress.js",
+    "./src/spinner.ts",
+    "./dist/spinner.js",
+    "./src/skeleton.ts",
+    "./dist/skeleton.js",
+    "./src/dropdown-menu.ts",
+    "./dist/dropdown-menu.js",
+    "./src/drawer.ts",
+    "./dist/drawer.js",
+    "./src/avatar.ts",
+    "./dist/avatar.js",
+    "./src/textarea.ts",
+    "./dist/textarea.js"
   ],
   "types": "./dist/index.d.ts",
   "exports": {
@@ -121,6 +141,46 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./radio": {
+      "types": "./dist/radio.d.ts",
+      "import": "./dist/radio.js"
+    },
+    "./slider": {
+      "types": "./dist/slider.d.ts",
+      "import": "./dist/slider.js"
+    },
+    "./segmented-control": {
+      "types": "./dist/segmented-control.d.ts",
+      "import": "./dist/segmented-control.js"
+    },
+    "./progress": {
+      "types": "./dist/progress.d.ts",
+      "import": "./dist/progress.js"
+    },
+    "./spinner": {
+      "types": "./dist/spinner.d.ts",
+      "import": "./dist/spinner.js"
+    },
+    "./skeleton": {
+      "types": "./dist/skeleton.d.ts",
+      "import": "./dist/skeleton.js"
+    },
+    "./dropdown-menu": {
+      "types": "./dist/dropdown-menu.d.ts",
+      "import": "./dist/dropdown-menu.js"
+    },
+    "./drawer": {
+      "types": "./dist/drawer.d.ts",
+      "import": "./dist/drawer.js"
+    },
+    "./avatar": {
+      "types": "./dist/avatar.d.ts",
+      "import": "./dist/avatar.js"
+    },
+    "./textarea": {
+      "types": "./dist/textarea.d.ts",
+      "import": "./dist/textarea.js"
     }
   },
   "publishConfig": {

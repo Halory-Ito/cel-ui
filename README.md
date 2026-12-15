@@ -4,7 +4,13 @@
 
 Native Web Components inspired by the 12 principles of animation. Choose individual elements, use the motion helpers on ordinary DOM nodes, or install editable TypeScript sources with the CLI.
 
-受十二条动画原则启发的原生 Web Components 组件库。当前提供 Button、Switch、Checkbox、Select、Card 和独立动画工具。名称取自动画制作中使用的透明赛璐珞片（animation cel），项目灵感来自 [comimi](https://github.com/yui540/comimi)。
+受十二条动画原则启发的原生 Web Components 组件库。当前提供 24 组组件和独立动画工具。名称取自动画制作中使用的透明赛璐珞片（animation cel），项目灵感来自 [comimi](https://github.com/yui540/comimi)。
+
+## 组件目录
+
+- 表单与选择：Input、Textarea、Slider、Radio（含 RadioGroup）、SegmentedControl、Switch、Checkbox、Select
+- 基础与展示：Button、Fab、Card、Badge、Avatar、Accordion、Tabs
+- 浮层与反馈：Tooltip、Popover、Dialog、Drawer、DropdownMenu、Toast、Progress、Spinner、Skeleton
 
 ## Quick start
 
