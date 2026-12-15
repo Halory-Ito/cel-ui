@@ -14,20 +14,28 @@ See the [component guide](packages/cel-ui/README.md), [CLI guide](packages/cli/R
 
 ## 按需安装源码
 
+```sh
+npx @cel-ui/cli@latest add button select
+```
+
 在仓库根目录运行 `pnpm cli list` 查看可用项，用 `pnpm cli add button select --dry-run` 预览安装文件。安装源码后，目标项目无需依赖 cel-ui 运行时。
 
 CLI 的本地使用、冲突处理和静态 Registry 配置见 [CLI 使用说明](packages/cli/README.md)。使用 `pnpm build:registry` 生成静态文件，`pnpm test:cli` 运行分发测试。
 
 ## 使用组件
 
-在 Playground 的 TypeScript 入口按需注册，也可以用 `import "cel-ui/register"` 一次注册全部组件。根入口只导出组件类和工具。
+```sh
+npm install @cel-ui/core
+```
+
+在 Playground 的 TypeScript 入口按需注册，也可以用 `import "@cel-ui/core/register"` 一次注册全部组件。根入口只导出组件类和工具。
 
 ```ts
-import "cel-ui/button"
-import "cel-ui/switch"
-import "cel-ui/checkbox"
-import "cel-ui/select"
-import "cel-ui/card"
+import "@cel-ui/core/button"
+import "@cel-ui/core/switch"
+import "@cel-ui/core/checkbox"
+import "@cel-ui/core/select"
+import "@cel-ui/core/card"
 ```
 
 ```html
@@ -67,6 +75,6 @@ import "cel-ui/card"
 </cel-card>
 ```
 
-`cel-ui/select` 会同时注册 `cel-option`，也支持直接放入原生 `option`。使用不同的 value 标识选项。单选菜单需要浏览器支持 Popover API。方向键移动高亮，Home / End 跳到首尾，Enter 或空格确认，Esc 取消。通过 Select 的 `.value` 读取与修改当前值，`selected` 属性指定默认项。可通过 `::part(listbox)` 和 `::part(option)` 定制菜单。
+`@cel-ui/core/select` 会同时注册 `cel-option`，也支持直接放入原生 `option`。使用不同的 value 标识选项。单选菜单需要浏览器支持 Popover API。方向键移动高亮，Home / End 跳到首尾，Enter 或空格确认，Esc 取消。通过 Select 的 `.value` 读取与修改当前值，`selected` 属性指定默认项。可通过 `::part(listbox)` 和 `::part(option)` 定制菜单。
 
 Card 支持 media、header、默认正文和 footer 插槽。鼠标移入时原地放大，移出时纵向挤压后回弹。卡片本身不充当按钮。两种组件均支持 `motion="subtle"` 和 `motion="none"`。

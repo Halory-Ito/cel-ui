@@ -1,4 +1,4 @@
-# cel-ui
+# @cel-ui/core
 
 ## 0.1.0
 

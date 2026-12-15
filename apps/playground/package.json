@@ -8,7 +8,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "cel-ui": "workspace:*"
+    "@cel-ui/core": "workspace:*"
   },
   "devDependencies": {
     "typescript": "catalog:",

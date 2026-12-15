@@ -32,7 +32,7 @@ importers:
 
   apps/playground:
     dependencies:
-      cel-ui:
+      '@cel-ui/core':
         specifier: workspace:*
         version: link:../../packages/cel-ui
     devDependencies:

@@ -1,5 +1,5 @@
 {
-  "name": "cel-ui",
+  "name": "@cel-ui/core",
   "version": "0.1.0",
   "description": "Tree-shakable Web Components and motion utilities inspired by the 12 principles of animation",
   "keywords": [

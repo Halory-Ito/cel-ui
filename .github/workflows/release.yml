@@ -37,7 +37,7 @@ jobs:
       - run: pnpm pack:release
       - name: Publish via npm trusted publishing
         run: |
-          for file in "dist/cel-ui-$VERSION.tgz" "dist/cel-ui-cli-$VERSION.tgz"; do
+          for file in "dist/cel-ui-core-$VERSION.tgz" "dist/cel-ui-cli-$VERSION.tgz"; do
             npm publish "$file" --access public --provenance
           done
       - name: Create GitHub release

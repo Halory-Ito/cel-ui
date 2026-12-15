@@ -1,7 +1,7 @@
 {
   "changelog": "@changesets/cli/changelog",
   "commit": false,
-  "fixed": [["cel-ui", "@cel-ui/cli"]],
+  "fixed": [["@cel-ui/core", "@cel-ui/cli"]],
   "linked": [],
   "access": "public",
   "baseBranch": "main",

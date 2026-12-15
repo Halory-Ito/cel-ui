@@ -10,7 +10,7 @@ import { build } from "vite"
 import { launchBrowser } from "../../../tests/browser.mjs"
 
 function unpack(root) {
-  const destination = join(root, "node_modules", "cel-ui")
+  const destination = join(root, "node_modules", "@cel-ui/core")
   mkdirSync(destination, { recursive: true })
   // pnpm passes its own npm_config_* settings to child scripts.
   const env = Object.fromEntries(
@@ -58,19 +58,29 @@ async function bundle(root, source) {
 
 const names = ["button", "switch", "checkbox", "select", "card"]
 const cases = [
-  ["unused", 'import { CelButton } from "cel-ui"; import { squash } from "cel-ui/motion"', [], 0],
-  ["core", 'export {CelElement,adoptStyles,define} from "cel-ui"', [], 2000],
-  ["motion", 'export * from "cel-ui/motion"', [], 3000],
-  ["squash", 'export {squash} from "cel-ui/motion"', [], 1500],
+  [
+    "unused",
+    'import { CelButton } from "@cel-ui/core"; import { squash } from "@cel-ui/core/motion"',
+    [],
+    0,
+  ],
+  ["core", 'export {CelElement,adoptStyles,define} from "@cel-ui/core"', [], 2000],
+  ["motion", 'export * from "@cel-ui/core/motion"', [], 3000],
+  ["squash", 'export {squash} from "@cel-ui/core/motion"', [], 1500],
   [
     "manual",
-    'import {CelButton} from "cel-ui"; customElements.define("cel-button",CelButton)',
+    'import {CelButton} from "@cel-ui/core"; customElements.define("cel-button",CelButton)',
     ["button"],
     3200,
   ],
-  ...names.map((name) => [name, `import "cel-ui/${name}"`, [name], 3500]),
-  ["mixed", 'import "cel-ui/button";import "cel-ui/switch"', ["button", "switch"], 4500],
-  ["register", 'import "cel-ui/register"', names, 5500],
+  ...names.map((name) => [name, `import "@cel-ui/core/${name}"`, [name], 3500]),
+  [
+    "mixed",
+    'import "@cel-ui/core/button";import "@cel-ui/core/switch"',
+    ["button", "switch"],
+    4500,
+  ],
+  ["register", 'import "@cel-ui/core/register"', names, 5500],
 ]
 
 test("packed cel-ui consumer", async (t) => {
@@ -82,9 +92,9 @@ test("packed cel-ui consumer", async (t) => {
     writeFileSync(
       input,
       `
-      import "cel-ui/register"
-      import {CelButton, CelSwitch, CelCheckbox} from "cel-ui"
-      import {squash} from "cel-ui/motion"
+      import "@cel-ui/core/register"
+      import {CelButton, CelSwitch, CelCheckbox} from "@cel-ui/core"
+      import {squash} from "@cel-ui/core/motion"
       const button:CelButton=document.createElement("cel-button")
       const toggle:CelSwitch=document.createElement("cel-switch")
       const box:CelCheckbox=document.createElement("cel-checkbox")

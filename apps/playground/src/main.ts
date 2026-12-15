@@ -1,4 +1,4 @@
-import "cel-ui/register"
+import "@cel-ui/core/register"
 import "./style.css"
 
 const heart =
@@ -58,7 +58,7 @@ main.querySelectorAll("article").forEach((card, i) => {
         example.setAttribute("value", String(control.value))
       return example.outerHTML
     })
-    code.textContent = `import "cel-ui/${controls[0]!.localName.slice(4)}"\n\n${examples.join("\n")}`
+    code.textContent = `import "@cel-ui/core/${controls[0]!.localName.slice(4)}"\n\n${examples.join("\n")}`
   }
   button.addEventListener("click", () => {
     code.hidden = !code.hidden
