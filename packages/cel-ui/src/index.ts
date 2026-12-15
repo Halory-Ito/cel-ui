@@ -1,5 +1,5 @@
 // Keep the public entry free of custom element registration.
-export const version = "0.2.0"
+export const version = "0.1.1"
 export { CelButton } from "./components/button/button"
 export { CelSwitch } from "./components/switch/switch"
 export { CelCheckbox } from "./components/checkbox/checkbox"

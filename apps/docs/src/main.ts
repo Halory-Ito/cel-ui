@@ -145,7 +145,7 @@ app.innerHTML = `
     <a class="brand" href="#">
       <svg viewBox="0 0 40 40" width="32" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path fill="#fff" d="M3 25 22 16 37 23 18 34Z"/><path fill="#8bd8ce" d="M3 19 22 10 37 17 18 28Z"/><path fill="#ffabc1" d="M3 13 22 4 37 11 18 22Z"/></svg>
       cel-ui
-      <cel-badge>v0.2.0</cel-badge>
+      <cel-badge>v0.1.1</cel-badge>
     </a>
     <div class="nav-links">
       <a href="#principles">Principles</a>
