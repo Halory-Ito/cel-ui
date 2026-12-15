@@ -36,7 +36,7 @@ test("browser lifecycle and feedback", async (t) => {
     assert.ok(await arrowCentered())
     await flavor.click()
     assert.ok(await arrowCentered())
-    assert.equal(await demo.getByRole("option", { name: "Berry" }).isDisabled(), true)
+    assert.equal(await demo.getByRole("option", { name: "Berry", exact: true }).isDisabled(), true)
     await demo.getByRole("option", { name: "Matcha" }).click()
     await flavor.press("ArrowDown")
     await flavor.press("Escape")

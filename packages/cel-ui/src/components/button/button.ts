@@ -17,7 +17,7 @@ export class CelButton extends CelControl {
       [part=face]{display:flex;align-items:center;justify-content:center;gap:.5em}
       slot[name]::slotted(*){display:block;width:1.2em;height:1.2em;flex:none}
       :host([icon-only]) span{width:48px;height:48px;padding:0}
-      span{padding:0 1.65em;min-height:48px;background:var(--cel-accent,#ffabc1);color:var(--cel-ink,#662d49);font-weight:700;border-radius:inherit;box-shadow:inset 0 3px 3px #ffffff80,inset 0 -4px 3px #ab306425,0 4px 0 #aa476333,0 7px 12px #a0365a17;transform-origin:50% 80%}
+      span{padding:0 1.65em;min-height:48px;background:var(--cel-accent,#ffabc1);color:var(--cel-accent-ink,var(--cel-ink,#662d49));font-weight:700;border-radius:inherit;box-shadow:inset 0 3px 3px #ffffff80,inset 0 -4px 3px #ab306425,0 4px 0 #aa476333,0 7px 12px #a0365a17;transform-origin:50% 80%}
       button:enabled:active span{box-shadow:inset 0 3px 5px #92244d26,0 1px 0 #a8476333}
       @media(prefers-reduced-motion:no-preference){
         :host(:not([motion=none])) span{transition:transform 260ms ${easing.elastic},box-shadow 100ms ease-out}

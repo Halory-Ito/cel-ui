@@ -11,7 +11,7 @@ export class CelSwitch extends CelToggle {
     adoptStyles(
       this.root,
       `
- span{width:78px;height:44px;border-radius:30px;background:#d4cfdd;justify-items:start;padding:5px;direction:ltr;box-shadow:inset 0 3px 5px #49356b22,0 2px 0 #fff9}
+ span{width:78px;height:44px;border-radius:30px;background:var(--cel-track,#d4cfdd);justify-items:start;padding:5px;direction:ltr;box-shadow:inset 0 3px 5px #49356b22,0 2px 0 #fff9}
  i{width:34px;height:34px;border-radius:50%;background:#fffefa;box-shadow:0 3px 5px #36446833,inset 0 -3px 2px #7266a31a}
  [aria-checked=true] span{background:var(--cel-accent,#74cfc6)}
  [aria-checked=true] i{translate:34px}

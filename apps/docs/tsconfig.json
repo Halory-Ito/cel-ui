@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["vite/client"],
+    "noEmit": true,
+    "paths": {
+      "@cel-ui/core/*": ["../../packages/cel-ui/src/*.ts"],
+      "@cel-ui/core": ["../../packages/cel-ui/src/index.ts"],
+      "@cel-ui/core/motion": ["../../packages/cel-ui/src/motion/index.ts"]
+    }
+  },
+  "include": ["src"]
+}

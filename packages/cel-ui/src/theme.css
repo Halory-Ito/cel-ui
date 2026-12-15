@@ -1,0 +1,157 @@
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --cel-bg: #fff9fb;
+  --cel-surface: #fffcfa;
+  --cel-surface-2: #f5eaf0;
+  --cel-ink: #543d4b;
+  --cel-muted: #8a6f7f;
+  --cel-border: #eadce3;
+  --cel-track: #d4cfdd;
+  --cel-focus: #345be0;
+  --cel-tabs-bg: #f5eaf0;
+  --cel-tooltip-bg: #543d4b;
+  --cel-tooltip-ink: #fffcfa;
+  --cel-accent: #ffabc1;
+  --cel-accent-ink: #662d49;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --cel-bg: #1b151e;
+    --cel-surface: #261e2b;
+    --cel-surface-2: #33283a;
+    --cel-ink: #f8eff4;
+    --cel-muted: #b8a3b3;
+    --cel-border: #463850;
+    --cel-track: #42364c;
+    --cel-focus: #8cb4ff;
+    --cel-tabs-bg: #33283a;
+    --cel-tooltip-bg: #f8eff4;
+    --cel-tooltip-ink: #261e2b;
+    --cel-accent: #f27da0;
+    --cel-accent-ink: #2c1220;
+  }
+}
+
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+  --cel-bg: #1b151e;
+  --cel-surface: #261e2b;
+  --cel-surface-2: #33283a;
+  --cel-ink: #f8eff4;
+  --cel-muted: #b8a3b3;
+  --cel-border: #463850;
+  --cel-track: #42364c;
+  --cel-focus: #8cb4ff;
+  --cel-tabs-bg: #33283a;
+  --cel-tooltip-bg: #f8eff4;
+  --cel-tooltip-ink: #261e2b;
+  --cel-accent: #f27da0;
+  --cel-accent-ink: #2c1220;
+}
+
+/* Built-in Kawaii color palettes (page-level via data-color or per-component via color) */
+[data-color="strawberry"],
+[color="strawberry"] {
+  --cel-accent: #ffabc1;
+  --cel-accent-ink: #662d49;
+  --cel-badge-bg: #ffe6ef;
+  --cel-badge-ink: #b03a64;
+}
+
+[data-color="mint"],
+[color="mint"] {
+  --cel-accent: #74cfc6;
+  --cel-accent-ink: #174f4a;
+  --cel-badge-bg: #dff7ee;
+  --cel-badge-ink: #1f7a5c;
+}
+
+[data-color="lavender"],
+[color="lavender"] {
+  --cel-accent: #c4b0ff;
+  --cel-accent-ink: #3c2773;
+  --cel-badge-bg: #efe9ff;
+  --cel-badge-ink: #5b3fb3;
+}
+
+[data-color="peach"],
+[color="peach"] {
+  --cel-accent: #ffb997;
+  --cel-accent-ink: #6b3218;
+  --cel-badge-bg: #ffede3;
+  --cel-badge-ink: #a84920;
+}
+
+[data-color="sky"],
+[color="sky"] {
+  --cel-accent: #93d5ff;
+  --cel-accent-ink: #1b4668;
+  --cel-badge-bg: #e3f4ff;
+  --cel-badge-ink: #1d6296;
+}
+
+[data-color="lemon"],
+[color="lemon"] {
+  --cel-accent: #ffe28a;
+  --cel-accent-ink: #5e460d;
+  --cel-badge-bg: #fff6d6;
+  --cel-badge-ink: #8a650f;
+}
+
+[data-theme="dark"] [data-color="strawberry"],
+[data-theme="dark"] [color="strawberry"],
+.dark [color="strawberry"] {
+  --cel-accent: #f27da0;
+  --cel-accent-ink: #2c1220;
+  --cel-badge-bg: #4a2335;
+  --cel-badge-ink: #ffc2d4;
+}
+
+[data-theme="dark"] [data-color="mint"],
+[data-theme="dark"] [color="mint"],
+.dark [color="mint"] {
+  --cel-accent: #52bfb5;
+  --cel-accent-ink: #0d2b28;
+  --cel-badge-bg: #1d403c;
+  --cel-badge-ink: #9be8df;
+}
+
+[data-theme="dark"] [data-color="lavender"],
+[data-theme="dark"] [color="lavender"],
+.dark [color="lavender"] {
+  --cel-accent: #a88eff;
+  --cel-accent-ink: #1e123b;
+  --cel-badge-bg: #352954;
+  --cel-badge-ink: #d7c9ff;
+}
+
+[data-theme="dark"] [data-color="peach"],
+[data-theme="dark"] [color="peach"],
+.dark [color="peach"] {
+  --cel-accent: #f4976c;
+  --cel-accent-ink: #33170b;
+  --cel-badge-bg: #4d2c1e;
+  --cel-badge-ink: #ffd1ba;
+}
+
+[data-theme="dark"] [data-color="sky"],
+[data-theme="dark"] [color="sky"],
+.dark [color="sky"] {
+  --cel-accent: #6cbef5;
+  --cel-accent-ink: #0e2538;
+  --cel-badge-bg: #1d394d;
+  --cel-badge-ink: #b8e2ff;
+}
+
+[data-theme="dark"] [data-color="lemon"],
+[data-theme="dark"] [color="lemon"],
+.dark [color="lemon"] {
+  --cel-accent: #f2ca52;
+  --cel-accent-ink: #2e2206;
+  --cel-badge-bg: #4a3c16;
+  --cel-badge-ink: #ffeba8;
+}

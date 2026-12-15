@@ -1,6 +1,6 @@
 {
   "name": "@cel-ui/core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Tree-shakable Web Components and motion utilities inspired by the 12 principles of animation",
   "keywords": [
     "animation",
@@ -22,8 +22,26 @@
   "sideEffects": [
     "./src/select.ts",
     "./src/card.ts",
+    "./src/badge.ts",
+    "./src/input.ts",
+    "./src/accordion.ts",
+    "./src/tabs.ts",
+    "./src/tooltip.ts",
+    "./src/dialog.ts",
+    "./src/toast.ts",
+    "./src/fab.ts",
+    "./src/popover.ts",
     "./dist/select.js",
     "./dist/card.js",
+    "./dist/badge.js",
+    "./dist/input.js",
+    "./dist/accordion.js",
+    "./dist/tabs.js",
+    "./dist/tooltip.js",
+    "./dist/dialog.js",
+    "./dist/toast.js",
+    "./dist/fab.js",
+    "./dist/popover.js",
     "./src/button.ts",
     "./src/switch.ts",
     "./src/checkbox.ts",
@@ -42,6 +60,42 @@
     "./card": {
       "types": "./dist/card.d.ts",
       "import": "./dist/card.js"
+    },
+    "./badge": {
+      "types": "./dist/badge.d.ts",
+      "import": "./dist/badge.js"
+    },
+    "./input": {
+      "types": "./dist/input.d.ts",
+      "import": "./dist/input.js"
+    },
+    "./accordion": {
+      "types": "./dist/accordion.d.ts",
+      "import": "./dist/accordion.js"
+    },
+    "./tabs": {
+      "types": "./dist/tabs.d.ts",
+      "import": "./dist/tabs.js"
+    },
+    "./tooltip": {
+      "types": "./dist/tooltip.d.ts",
+      "import": "./dist/tooltip.js"
+    },
+    "./dialog": {
+      "types": "./dist/dialog.d.ts",
+      "import": "./dist/dialog.js"
+    },
+    "./toast": {
+      "types": "./dist/toast.d.ts",
+      "import": "./dist/toast.js"
+    },
+    "./fab": {
+      "types": "./dist/fab.d.ts",
+      "import": "./dist/fab.js"
+    },
+    "./popover": {
+      "types": "./dist/popover.d.ts",
+      "import": "./dist/popover.js"
     },
     "./button": {
       "types": "./dist/button.d.ts",
@@ -63,6 +117,7 @@
       "types": "./dist/motion/index.d.ts",
       "import": "./dist/motion.js"
     },
+    "./theme.css": "./dist/theme.css",
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
@@ -72,7 +127,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "vite build && tsc --emitDeclarationOnly",
+    "build": "vite build && tsc --emitDeclarationOnly && node -e \"require('node:fs').copyFileSync('src/theme.css','dist/theme.css')\"",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

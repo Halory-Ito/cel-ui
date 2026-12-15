@@ -10,6 +10,7 @@
     "build:registry": "pnpm --filter @cel-ui/cli build:registry",
     "test:cli": "pnpm --filter @cel-ui/cli build && node --test packages/cli/tests/cli.test.mjs",
     "dev": "pnpm --filter @cel-ui/playground dev",
+    "dev:docs": "pnpm --filter @cel-ui/docs dev",
     "build": "pnpm -r run build",
     "typecheck": "pnpm -r run typecheck",
     "lint": "oxlint .",

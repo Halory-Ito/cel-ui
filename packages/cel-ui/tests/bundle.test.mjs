@@ -26,8 +26,8 @@ function unpack(root) {
   const pkg = JSON.parse(readFileSync(join(destination, "package.json"), "utf8"))
   assert.deepEqual(pkg.dependencies ?? {}, {})
   for (const entry of Object.values(pkg.exports)) {
-    for (const file of [entry.import, entry.types])
-      assert.ok(readFileSync(join(destination, file)).length, file)
+    const files = typeof entry === "string" ? [entry] : [entry.import, entry.types]
+    for (const file of files) assert.ok(readFileSync(join(destination, file)).length, file)
   }
 }
 
@@ -56,7 +56,22 @@ async function bundle(root, source) {
   return { code: chunk.code.trim(), retained }
 }
 
-const names = ["button", "switch", "checkbox", "select", "card"]
+const names = [
+  "button",
+  "switch",
+  "checkbox",
+  "select",
+  "card",
+  "badge",
+  "input",
+  "accordion",
+  "tabs",
+  "tooltip",
+  "dialog",
+  "toast",
+  "fab",
+  "popover",
+]
 const cases = [
   [
     "unused",
@@ -80,7 +95,7 @@ const cases = [
     ["button", "switch"],
     4500,
   ],
-  ["register", 'import "@cel-ui/core/register"', names, 5500],
+  ["register", 'import "@cel-ui/core/register"', names, 15000],
 ]
 
 test("packed cel-ui consumer", async (t) => {

@@ -49,32 +49,3 @@ import "@cel-ui/core/card"
 按钮默认使用普通按钮行为，支持 `type="reset"` 和 `type="submit"`。开关与复选框通过 `.checked` 读取当前状态，`checked` 属性指定重置后的默认状态。用户切换时依次触发 `input` 和 `change`。请提供插槽文本或 `aria-label`。
 
 以上三个组件均支持 `disabled` 和 `motion`（默认 `playful`、`subtle`、`none`）。可用 `--cel-accent`、`--cel-ink`、`--cel-focus` 和 `::part(base)`、`::part(face)` 自定义外观。
-
-### 图标按钮
-
-```html
-<cel-button><span slot="icon" aria-hidden="true">♥</span>收藏</cel-button>
-<cel-button icon-only aria-label="新增"><span slot="icon" aria-hidden="true">＋</span></cel-button>
-```
-
-前置图标使用 `slot="icon"`，后置图标使用 `slot="end-icon"`。可直接传入 SVG。纯图标按钮请设置 `aria-label`。
-
-### Select 和 Card
-
-```html
-<cel-select name="flavor" aria-label="口味" placeholder="请选择" required>
-  <cel-option value="peach">蜜桃</cel-option>
-  <cel-option value="matcha">抹茶</cel-option>
-  <cel-option value="berry" disabled>莓果</cel-option>
-</cel-select>
-
-<cel-card>
-  <strong slot="header">草莓大福</strong>
-  柔软糯米皮与新鲜草莓。
-  <small slot="footer">いちご大福</small>
-</cel-card>
-```
-
-`@cel-ui/core/select` 会同时注册 `cel-option`，也支持直接放入原生 `option`。使用不同的 value 标识选项。单选菜单需要浏览器支持 Popover API。方向键移动高亮，Home / End 跳到首尾，Enter 或空格确认，Esc 取消。通过 Select 的 `.value` 读取与修改当前值，`selected` 属性指定默认项。可通过 `::part(listbox)` 和 `::part(option)` 定制菜单。
-
-Card 支持 media、header、默认正文和 footer 插槽。鼠标移入时原地放大，移出时纵向挤压后回弹。卡片本身不充当按钮。两种组件均支持 `motion="subtle"` 和 `motion="none"`。

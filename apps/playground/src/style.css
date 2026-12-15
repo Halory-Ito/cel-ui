@@ -2,8 +2,8 @@
   box-sizing: border-box;
 }
 body {
-  background: #fffbfa;
-  color: #513d4b;
+  background: var(--cel-bg, #fffbfa);
+  color: var(--cel-ink, #513d4b);
   margin: 0;
   font:
     16px/1.5 "Hiragino Maru Gothic ProN",
@@ -11,6 +11,9 @@ body {
     "Trebuchet MS",
     Arial,
     sans-serif;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
 }
 main {
   width: min(1120px, 90%);
@@ -62,6 +65,14 @@ main > p {
 }
 .toolbar {
   margin: 44px 0 18px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 label {
   gap: 12px;
@@ -69,9 +80,9 @@ label {
 }
 button,
 select {
-  border: 1px solid #eadce4;
+  border: 1px solid var(--cel-border, #eadce4);
   border-radius: 99px;
-  background: #fff;
+  background: var(--cel-surface, #fff);
   font: inherit;
   color: inherit;
   padding: 8px 14px;
@@ -80,7 +91,7 @@ select {
 button:hover,
 select:hover,
 button[aria-expanded="true"] {
-  background: #ffe7ef;
+  background: var(--cel-surface-2, #ffe7ef);
 }
 section {
   display: grid;
@@ -89,13 +100,17 @@ section {
   align-items: start;
 }
 article {
-  border: 1px solid #f2e6eb;
+  border: 1px solid var(--cel-border, #f2e6eb);
   border-radius: 30px;
   overflow: hidden;
-  background: #fff;
+  background: var(--cel-surface, #fff);
   box-shadow:
     0 10px 28px #92516a0b,
     0 3px 6px #92516a06;
+}
+[data-theme="dark"] .stage {
+  background-color: #2f2536 !important;
+  background-image: radial-gradient(#ffffff14 1.4px, transparent 1px);
 }
 .stage {
   background-color: #ffe7ee;
@@ -145,6 +160,10 @@ article:nth-child(6) .stage {
 }
 .demo cel-select {
   min-width: 166px;
+}
+.demo cel-tabs {
+  width: min(100%, 230px);
+  text-align: center;
 }
 .caption {
   padding: 22px 24px;
