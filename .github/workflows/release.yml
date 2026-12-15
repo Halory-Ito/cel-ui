@@ -1,0 +1,46 @@
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version in both package manifests (without v)
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency: npm-release
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      id-token: write
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Check release version
+        run: |
+          node -e 'for (const dir of ["cel-ui","cli"]) if(require("./packages/"+dir+"/package.json").version !== process.env.VERSION) throw Error("Version mismatch")'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm verify
+      - run: pnpm pack:release
+      - name: Publish via npm trusted publishing
+        run: |
+          for file in "dist/cel-ui-$VERSION.tgz" "dist/cel-ui-cli-$VERSION.tgz"; do
+            npm publish "$file" --access public --provenance
+          done
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v$VERSION" dist/*.tgz --target "$GITHUB_SHA" --generate-notes

@@ -1,0 +1,82 @@
+{
+  "name": "cel-ui",
+  "version": "0.1.0",
+  "description": "Tree-shakable Web Components and motion utilities inspired by the 12 principles of animation",
+  "keywords": [
+    "animation",
+    "custom-elements",
+    "typescript",
+    "web-components"
+  ],
+  "license": "MIT",
+  "author": "Halory-Ito",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Halory-Ito/cel-ui.git",
+    "directory": "packages/cel-ui"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "./src/select.ts",
+    "./src/card.ts",
+    "./dist/select.js",
+    "./dist/card.js",
+    "./src/button.ts",
+    "./src/switch.ts",
+    "./src/checkbox.ts",
+    "./src/register.ts",
+    "./dist/button.js",
+    "./dist/switch.js",
+    "./dist/checkbox.js",
+    "./dist/register.js"
+  ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./select": {
+      "types": "./dist/select.d.ts",
+      "import": "./dist/select.js"
+    },
+    "./card": {
+      "types": "./dist/card.d.ts",
+      "import": "./dist/card.js"
+    },
+    "./button": {
+      "types": "./dist/button.d.ts",
+      "import": "./dist/button.js"
+    },
+    "./switch": {
+      "types": "./dist/switch.d.ts",
+      "import": "./dist/switch.js"
+    },
+    "./checkbox": {
+      "types": "./dist/checkbox.d.ts",
+      "import": "./dist/checkbox.js"
+    },
+    "./register": {
+      "types": "./dist/register.d.ts",
+      "import": "./dist/register.js"
+    },
+    "./motion": {
+      "types": "./dist/motion/index.d.ts",
+      "import": "./dist/motion.js"
+    },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vite build && tsc --emitDeclarationOnly",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

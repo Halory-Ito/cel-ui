@@ -1,0 +1,35 @@
+{
+  "name": "@cel-ui/cli",
+  "version": "0.1.0",
+  "description": "Install editable cel-ui components and motion utilities into a TypeScript project",
+  "license": "MIT",
+  "author": "Halory-Ito",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Halory-Ito/cel-ui.git",
+    "directory": "packages/cli"
+  },
+  "bin": {
+    "cel-ui": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "registry"
+  ],
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/build-registry.mjs",
+    "build:registry": "node scripts/build-registry.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "catalog:"
+  },
+  "engines": {
+    "node": "^22.12.0 || >=24"
+  }
+}
